@@ -1,211 +1,425 @@
-AOS.init();
+/* =========================================================
+   MICHAEL CAMACHO | PORTAFOLIO PROFESIONAL
+   Funcionalidades e interacciones
+========================================================= */
 
+document.addEventListener("DOMContentLoaded", () => {
+  /* =====================================================
+       1. MENÚ RESPONSIVE
+    ===================================================== */
 
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-var typed = new Typed('#element', {
- strings: [
- '<i class="parrafoInicial">Soy Michael Camacho, un desarrollador de software dedicado a hacer del mundo un lugar mejor, una línea de código a la vez. Mi pasión por el desarrollo de software se basa en mi amor por la resolución de problemas y la creación de soluciones innovadoras. ¡Gracias por su atención!</i>'
- ],
+  if (menuToggle && navLinks) {
+    function cerrarMenu() {
+      navLinks.classList.remove("open");
 
- typeSpeed: 20
-});
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+    }
 
+    menuToggle.addEventListener("click", () => {
+      const abierto = navLinks.classList.toggle("open");
 
+      menuToggle.setAttribute("aria-expanded", String(abierto));
 
-document.addEventListener("DOMContentLoaded", function () {
-    const scrollButton = document.getElementById("scrollButton");
-    scrollButton.addEventListener("click", function () {
-        window.scrollTo({
-            top: document.body.scrollHeight,
-            behavior: "smooth"
-        });
+      menuToggle.setAttribute(
+        "aria-label",
+        abierto ? "Cerrar menú" : "Abrir menú"
+      );
     });
-});
 
-// Animacion parrafo sobre mí
-
-
-
-var typed = new Typed('#pSobremi', {
-    strings: [
-    '<i class="parrafoInicial1">Estudiante de Análisis y Desarrollo de Software con enfoque en desarrollo web, diseño de interfaces atractivas y funcionales, y creación de aplicaciones interactivas. Habilidades destacadas en HTML, CSS, JavaScript y bases de datos. Apasionado por explorar nuevas tecnologías y abierto a nuevos desafíos. Estoy emocionado por seguir aprendiendo y creciendo en un campo en constante evolución. Mi objetivo es impulsar la innovación y obtener resultados destacados en proyectos desafiantes.</i>'
-    ],
-   
-    typeSpeed: 30
-   });
-
-   document.addEventListener("DOMContentLoaded", function () {
-    const scrollButton = document.getElementById("scrollButton");
-    scrollButton.addEventListener("click", function () {
-        window.scrollTo({
-            top: document.body.scrollHeight,
-            behavior: "smooth"
-        });
+    navLinks.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", cerrarMenu);
     });
-});
-clock();
 
-function clock() {
-  const date = new Date();
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        cerrarMenu();
+      }
+    });
 
-  const hours = ((date.getHours() + 11) % 12 + 1);
-  const minutes = date.getMinutes();
-  const seconds = date.getSeconds();
-  
-  const hour = hours * 30;
-  const minute = minutes * 6;
-  const second = seconds * 6;
-  
-  document.querySelector('.hour').style.transform = `rotate(${hour}deg)`
-  document.querySelector('.minute').style.transform = `rotate(${minute}deg)`
-  document.querySelector('.second').style.transform = `rotate(${second}deg)`
-}
+    document.addEventListener("click", (event) => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        cerrarMenu();
+      }
+    });
 
-setInterval(clock, 1000);
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        cerrarMenu();
+      }
+    });
+  }
 
+  /* =====================================================
+       2. RELOJ ANALÓGICO
+    ===================================================== */
 
-// DESCARGA BOTON CV
-document.querySelectorAll('.botonSobremi1').forEach(botonSobremi1 => {
+  const hourHand = document.querySelector(".hour");
+  const minuteHand = document.querySelector(".minute");
+  const secondHand = document.querySelector(".second");
 
-    let duration = 3000,
-        svg = botonSobremi1.querySelector('svg'),
-        svgPath = new Proxy({
-            y: null,
-            smoothing: null
-        }, {
-            set(target, key, value) {
-                target[key] = value;
-                if(target.y !== null && target.smoothing !== null) {
-                    svg.innerHTML = getPath(target.y, target.smoothing, null);
-                }
-                return true;
-            },
-            get(target, key) {
-                return target[key];
-            }
-        });
+  function actualizarReloj() {
+    if (!hourHand || !minuteHand || !secondHand) {
+      return;
+    }
 
-    botonSobremi1.style.setProperty('--duration', duration);
+    const ahora = new Date();
 
-    svgPath.y = 20;
-    svgPath.smoothing = 0;
+    const horas = ahora.getHours() % 12;
+    const minutos = ahora.getMinutes();
+    const segundos = ahora.getSeconds();
+    const milisegundos = ahora.getMilliseconds();
 
-    botonSobremi1.addEventListener('click', e => {
+    const segundosExactos = segundos + milisegundos / 1000;
 
-        if (botonSobremi1.classList.contains('loading')) {
-            return;
+    const gradosSegundos = segundosExactos * 6;
+
+    const gradosMinutos = minutos * 6 + segundosExactos * 0.1;
+
+    const gradosHoras = horas * 30 + minutos * 0.5;
+
+    hourHand.style.transform = `rotate(${gradosHoras}deg)`;
+
+    minuteHand.style.transform = `rotate(${gradosMinutos}deg)`;
+
+    secondHand.style.transform = `rotate(${gradosSegundos}deg)`;
+  }
+
+  actualizarReloj();
+
+  if (hourHand && minuteHand && secondHand) {
+    setInterval(actualizarReloj, 1000);
+  }
+
+  /* =====================================================
+       3. DESCARGA ANIMADA DEL CV
+    ===================================================== */
+
+  const cvDownload = document.querySelector(".cv-download");
+
+  if (cvDownload) {
+    const cvStatus = cvDownload.querySelector(".cv-status");
+    const cvLabel = cvDownload.querySelector(".cv-label");
+    const cvIcon = cvDownload.querySelector(".cv-icon svg");
+
+    let descargando = false;
+
+    cvDownload.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      if (descargando) {
+        return;
+      }
+
+      descargando = true;
+
+      const archivo = cvDownload.getAttribute("href");
+      const nombreArchivo =
+        cvDownload.getAttribute("download") || "CV_Michael_Camacho.pdf";
+
+      cvDownload.classList.remove("success");
+      cvDownload.classList.add("loading");
+
+      cvDownload.setAttribute("aria-disabled", "true");
+
+      if (cvStatus) {
+        cvStatus.textContent = "Preparando descarga...";
+      }
+
+      if (cvLabel) {
+        cvLabel.textContent = "Descargando";
+      }
+
+      if (cvIcon) {
+        cvIcon.innerHTML = `
+                    <path
+                        d="M12 3v12m-5-5 5 5 5-5M5 20h14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                `;
+      }
+
+      setTimeout(() => {
+        const enlaceTemporal = document.createElement("a");
+
+        enlaceTemporal.href = archivo;
+        enlaceTemporal.download = nombreArchivo;
+
+        document.body.appendChild(enlaceTemporal);
+        enlaceTemporal.click();
+        enlaceTemporal.remove();
+
+        cvDownload.classList.remove("loading");
+        cvDownload.classList.add("success");
+
+        if (cvLabel) {
+          cvLabel.textContent = "Descarga iniciada";
         }
 
-        e.preventDefault();
+        if (cvStatus) {
+          cvStatus.textContent = "Archivo solicitado";
+        }
 
-        botonSobremi1.classList.add('loading');
-
-        gsap.to(svgPath, {
-            smoothing: .3,
-            duration: duration * .065 / 1000
-        });
-
-        gsap.to(svgPath, {
-            y: 12,
-            duration: duration * .265 / 1000,
-            delay: duration * .065 / 1000,
-            ease: Elastic.easeOut.config(1.12, .4)
-        });
+        if (cvIcon) {
+          cvIcon.innerHTML = `
+                        <path
+                            d="M4 12l5 5L20 6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    `;
+        }
 
         setTimeout(() => {
-            svg.innerHTML = getPath(0, 0, [
-                [3, 14],
-                [8, 19],
-                [21, 6]
-            ]);
-        }, duration / 2);
+          cvDownload.classList.remove("success");
 
-        // Agregamos un retraso para dar tiempo a la animación
-        setTimeout(() => {
-            window.location.href = botonSobremi1.getAttribute('href');
-        }, duration);
+          cvDownload.removeAttribute("aria-disabled");
 
+          if (cvLabel) {
+            cvLabel.textContent = "Descargar CV";
+          }
+
+          if (cvStatus) {
+            cvStatus.textContent = "";
+          }
+
+          if (cvIcon) {
+            cvIcon.innerHTML = `
+                            <path
+                                d="M12 3v12m-5-5 5 5 5-5M5 20h14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        `;
+          }
+
+          descargando = false;
+        }, 2500);
+      }, 1500);
+    });
+  }
+
+  /* =====================================================
+       4. MOSTRAR MÁS CERTIFICACIONES
+    ===================================================== */
+
+  const toggleCertifications = document.getElementById("toggle-certifications");
+
+  const extraCertifications = document.getElementById("extra-certifications");
+
+  if (toggleCertifications && extraCertifications) {
+    toggleCertifications.addEventListener("click", () => {
+      const mostrar = extraCertifications.hidden;
+
+      extraCertifications.hidden = !mostrar;
+
+      toggleCertifications.setAttribute("aria-expanded", String(mostrar));
+
+      toggleCertifications.textContent = mostrar
+        ? "Ver menos formación"
+        : "Ver más formación";
+    });
+  }
+
+  /* =====================================================
+       5. AÑO AUTOMÁTICO DEL FOOTER
+    ===================================================== */
+
+  const currentYear = document.getElementById("current-year");
+
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+  }
+
+  /* =====================================================
+       6. NAVEGACIÓN ACTIVA
+    ===================================================== */
+
+  const secciones = document.querySelectorAll("main section[id]");
+
+  const enlacesNavegacion = document.querySelectorAll(
+    ".nav-links a[href^='#']"
+  );
+
+  function actualizarNavegacion() {
+    const posicion = window.scrollY + 150;
+
+    let seccionActual = "inicio";
+
+    secciones.forEach((seccion) => {
+      if (posicion >= seccion.offsetTop) {
+        seccionActual = seccion.id;
+      }
     });
 
+    enlacesNavegacion.forEach((enlace) => {
+      const destino = enlace.getAttribute("href");
+
+      enlace.classList.toggle("active", destino === `#${seccionActual}`);
+    });
+  }
+
+  actualizarNavegacion();
+
+  let scrollPendiente = false;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollPendiente) {
+        return;
+      }
+
+      scrollPendiente = true;
+
+      requestAnimationFrame(() => {
+        actualizarNavegacion();
+
+        scrollPendiente = false;
+      });
+    },
+    { passive: true }
+  );
+
+  /* =====================================================
+   7. SCROLL REVEAL
+===================================================== */
+
+  const elementosReveal = document.querySelectorAll(
+    ".section-heading, " +
+      ".about-text, " +
+      ".about-card, " +
+      ".experience-card, " +
+      ".tech-category, " +
+      ".time-section, " +
+      ".timeline-item, " +
+      ".certification-card, " +
+      ".work-card, " +
+      ".contact-buttons"
+  );
+
+  const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!movimientoReducido && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Mostrar suavemente al entrar en pantalla
+            entry.target.classList.add("visible");
+          } else {
+            // Preparar para una nueva animación
+            entry.target.classList.remove("visible");
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -30px 0px",
+      }
+    );
+
+    elementosReveal.forEach((elemento, index) => {
+      elemento.classList.add("reveal");
+
+      /*
+       * Evitamos ocultar elementos que ya son
+       * visibles cuando se inicializa la página.
+       */
+
+      const posicion = elemento.getBoundingClientRect();
+
+      const visibleInicialmente =
+        posicion.top < window.innerHeight && posicion.bottom > 0;
+
+      elemento.classList.add("reveal-ready");
+
+      if (visibleInicialmente) {
+        elemento.classList.add("visible");
+        return;
+      }
+
+      // Retrasos discretos para las tarjetas.
+      if (
+        elemento.classList.contains("experience-card") ||
+        elemento.classList.contains("tech-category") ||
+        elemento.classList.contains("certification-card") ||
+        elemento.classList.contains("work-card")
+      ) {
+        elemento.style.transitionDelay = `${(index % 3) * 0.08}s`;
+      }
+
+      observer.observe(elemento);
+    });
+
+    /* =====================================================
+   8. PROGRESO DE LECTURA Y BOTÓN VOLVER ARRIBA
+===================================================== */
+
+    const scrollProgress = document.getElementById("scroll-progress");
+
+    const backToTopFloating = document.getElementById("back-to-top-floating");
+
+    function actualizarProgresoLectura() {
+      const scrollActual = window.scrollY;
+
+      const alturaDocumento =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const progreso =
+        alturaDocumento > 0
+          ? Math.min(100, Math.max(0, (scrollActual / alturaDocumento) * 100))
+          : 0;
+
+      // Actualizar barra de progreso
+      if (scrollProgress) {
+        scrollProgress.style.width = `${progreso}%`;
+
+        scrollProgress.setAttribute(
+          "aria-valuenow",
+          String(Math.round(progreso))
+        );
+      }
+
+      // Mostrar botón después de bajar 400 píxeles
+      if (backToTopFloating) {
+        const mostrar = scrollActual > 400;
+
+        backToTopFloating.classList.toggle("visible", mostrar);
+
+        backToTopFloating.setAttribute("aria-hidden", String(!mostrar));
+
+        backToTopFloating.tabIndex = mostrar ? 0 : -1;
+      }
+    }
+
+    // Calcular estado inicial
+    actualizarProgresoLectura();
+
+    // Actualizar al desplazarse
+    window.addEventListener("scroll", actualizarProgresoLectura, {
+      passive: true,
+    });
+
+    // Actualizar al cambiar el tamaño de pantalla
+    window.addEventListener("resize", actualizarProgresoLectura);
+  }
 });
-
-function getPoint(point, i, a, smoothing) {
-    let cp = (current, previous, next, reverse) => {
-            let p = previous || current,
-                n = next || current,
-                o = {
-                    length: Math.sqrt(Math.pow(n[0] - p[0], 2) + Math.pow(n[1] - p[1], 2)),
-                    angle: Math.atan2(n[1] - p[1], n[0] - p[0])
-                },
-                angle = o.angle + (reverse ? Math.PI : 0),
-                length = o.length * smoothing;
-            return [current[0] + Math.cos(angle) * length, current[1] + Math.sin(angle) * length];
-        },
-        cps = cp(a[i - 1], a[i - 2], point, false),
-        cpe = cp(point, a[i - 1], a[i + 1], true);
-    return `C ${cps[0]},${cps[1]} ${cpe[0]},${cpe[1]} ${point[0]},${point[1]}`;
-}
-
-function getPath(update, smoothing, pointsNew) {
-    let points = pointsNew ? pointsNew : [
-            [4, 12],
-            [12, update],
-            [20, 12]
-        ],
-        d = points.reduce((acc, point, i, a) => i === 0 ? `M ${point[0]},${point[1]}` : `${acc} ${getPoint(point, i, a, smoothing)}`, '');
-    return `<path d="${d}" />`;
-}
-
-
-// ANIMACION CARRUSEL PROYECTOS
-
-// const carousel = document.querySelector(".carousel");
-// const prevButton = document.querySelector(".prev");
-// const nextButton = document.querySelector(".next");
-
-// let currentIndex = 0;
-// const itemWidth = carousel.querySelector(".carousel-item").clientWidth;
-
-// prevButton.addEventListener("click", () => {
-//   if (currentIndex > 0) {
-//     currentIndex--;
-//     carousel.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
-//   }
-// });
-
-// nextButton.addEventListener("click", () => {
-//   if (currentIndex < carousel.children.length - 1) {
-//     currentIndex++;
-//     carousel.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
-//   }
-// });
-
-
-
-// CAMBIAR COLORES
-
-function activarPanel() {
-    const contenedor = document.querySelector(".cont-colores");
-    const boton = document.querySelector(".open-panel");
-
-    contenedor.classList.toggle("active");
-    boton.classList.toggle("active");
-}
-
-var link = document.getElementById("fileCss");
-
-function primario() {
-    link.href = "css/Styles.css";
-}
-
-function secundario() {
-    link.href = "css/Styles-secundario.css";
-}
-
-function terciario() {
-    link.href = "css/Styles-terciario.css";
-}
-
-
-
-
