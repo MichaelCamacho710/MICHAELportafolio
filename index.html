@@ -1,573 +1,1037 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael Camacho</title>
-    <link rel="shortcut icon" href="medios/logoMC.svg" type="image/x-icon">
+    <!-- OPEN GRAPH -->
 
-    <!-- Enlace bootstrap css -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Conectamos el CSS -->
-    <link id="fileCss"rel="stylesheet" type="text/css"  href="css/Styles.css">
+    <meta property="og:type" content="website">
 
+    <meta property="og:locale" content="es_CO">
 
-   
-    
+    <meta property="og:title" content="Michael Camacho | Desarrollador Full Stack">
 
+    <meta property="og:description"
+        content="Conoce mi experiencia en desarrollo de software, Angular, .NET, SQL Server, Flutter, QA de APIs y soluciones tecnológicas.">
+
+    <meta property="og:url" content="https://michaelcamacho710.github.io/MICHAELportafolio/">
+
+    <meta property="og:site_name" content="Portafolio de Michael Camacho">
+    <!-- SEO PRINCIPAL -->
+
+    <!-- Imagen de vista previa -->
+
+    <meta property="og:image"
+        content="https://michaelcamacho710.github.io/MICHAELportafolio/medios/portafolio-preview.png">
+
+    <meta property="og:image:width" content="1200">
+
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:image:type" content="image/png">
+
+    <meta property="og:image:alt"
+        content="Michael Estiven Camacho Castillo, desarrollador de software Full Stack. Angular, .NET, SQL Server y Flutter.">
+
+    <!-- Twitter / X Cards -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Michael Camacho | Desarrollador Full Stack">
+
+    <meta name="twitter:description"
+        content="Desarrollo de software, Angular, .NET, SQL Server, Flutter, QA de APIs y Android.">
+
+    <meta name="twitter:image"
+        content="https://michaelcamacho710.github.io/MICHAELportafolio/medios/portafolio-preview.png">
+
+    <title>
+        Michael Camacho | Desarrollador de Software Full Stack
+    </title>
+
+    <meta name="description"
+        content="Portafolio profesional de Michael Estiven Camacho Castillo. Desarrollador de Software Full Stack con experiencia en Angular, .NET, SQL Server, Flutter, QA de APIs y administración de dispositivos Android.">
+
+    <meta name="author" content="Michael Estiven Camacho Castillo">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#0B1120">
+
+    <link rel="canonical" href="https://michaelcamacho710.github.io/MICHAELportafolio/">
+
+    <link rel="icon" href="medios/logoMC.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Iconos de tecnologías -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+
+    <link rel="stylesheet" href="css/Styles.css">
 </head>
-<body style="overflow-x: hidden;">
 
-    <div class="tema-color">
-        <button class="open-panel" onclick="activarPanel()"> <strong>Colores</strong></button>
-        <div class="cont-colores">
-          <button onclick="primario()">1</button>
-          <button onclick="secundario()">2</button>
-          <button onclick="terciario()">3</button>
-        </div>
-      </div>
+<body>
+    <!-- BARRA DE PROGRESO DE LECTURA -->
+    <div id="scroll-progress" class="scroll-progress" role="progressbar" aria-label="Progreso de lectura de la página"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    </div>
 
+    <a href="#contenido-principal" class="skip-link">
+        Saltar al contenido principal
+    </a>
 
+    <!-- NAVEGACIÓN -->
+    <header class="header">
 
-    <header>
-        <nav class="navbar navbar-expand-lg prueba w-100">
-            <div class="container-fluid">
-                <div class="d-flex align-items-center">
-                    <a class="navbar-brand" href="index.html">
-                        <img class="img-fluid logo" src="medios/logoMC.svg" alt="Logog MC">
-                    </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#E9C1A1" class="bi bi-list"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z" />
-                        </svg>
-                    </button>
-                </div>
-                <div class="collapse navbar-collapse align-items-center" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="#sobreMi">Sobre Mí</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#perfilProfesional">Perfil Profesional</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#estudios">Estudios</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#habilidades">Habilidades</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#proyectos">
-                                <img src="medios/ajustesIconProyectos.svg" alt="icon">Proyectos
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#contactame">Contáctame</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        <nav class="navbar container" aria-label="Navegación principal">
+
+            <a href="#inicio" class="navbar-logo" aria-label="Michael Camacho - Inicio">
+                <img src="medios/logoMC.svg" alt="Logo MC">
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#tecnologias">Tecnologías</a></li>
+                <li><a href="#formacion">Formación</a></li>
+                <li><a href="#contacto" class="nav-contact">Contacto</a></li>
+            </ul>
+
         </nav>
-        
+
     </header>
 
+    <main id="contenido-principal" tabindex="-1">
+        <!-- INICIO -->
+        <section id="inicio" class="hero">
 
+            <div class="container hero-content">
 
-    <main>
-        <section id="containerInicio" class="text-left">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-6 cont-info">
-                        <a href="#sobreMi">
-                            <img class="img-fluid fotoPersonal1" src="medios/Fotopersonal.svg" alt="" data-aos="fade-up" data-aos-duration="1000">
+                <div class="hero-text">
+
+                    <span class="hero-badge">
+                        Desarrollo de software y soluciones tecnológicas
+                    </span>
+
+                    <p class="hero-greeting">Hola, soy</p>
+
+                    <h1>
+                        Michael Estiven
+                        <span>Camacho Castillo.</span>
+                    </h1>
+
+                    <h2>Desarrollador de Software | Full Stack</h2>
+
+                    <p class="hero-description">
+                        Desarrollo de aplicaciones web, backend y soluciones móviles.
+                        Experiencia con Angular, .NET, SQL Server, Flutter,
+                        QA de APIs y administración de dispositivos Android.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#experiencia" class="btn btn-primary">
+                            Explorar experiencia
                         </a>
-                    </div>
-                    <div class="col-sm-12 col-md-12 col-lg-6 cont-info im">
-                        <div class="row">
-                            <div class="col-sm-12 col-md-12">
-                                <h3>I’m a</h3>
-                                <h1>Software Developer</h1>
-                            </div>
-                            <div class="botonC">
-                                <a href="#contactame">
-                                    <button class="contactame"> <strong>Contáctame</strong></button>
-                                </a>
-                                </div>
-                                <p><span id="element"></span></p> 
-                                </div>
-                                
-                        </div>       
-                    </div>            
-                </div>
-                <button id="scrollButton" class="scroll-button1">
-                    <a href="#sobreMi">
-                        <img class="img-fluid" src="medios/flechaabajo.svg" alt="flecha">
-                    </a>
-                </button>
-            </div>
-        </section>
 
-
-        <!-- SOBRE MI -->
-        <section id="sobreMi" class="text-center">        
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>
-                    
-            <div class="container">
-                <div class="row">
-                    <h2 class="tituloSm">Sobre Mí</h2>
-                    <div class="col-md-6 cont-info">
-                        <p><span id="pSobremi"></span></p>
-                    </div>
-
-                    <div class="col-md-6 cont-info">
-                        <img class="img-fluid imgSobremi" src="medios/sobremi.svg" alt="" >
-                    </div>
-     
-                    <!-- opcion 2 de boton descarga -->
-                    <!-- <div class="col-12 col-md-6 offset-md-3 botonSobremi" >
-                        <button class= "botonSobremi1">
-                            <a class="hrefSobremi"  href="medios/CV.pdf" download="CV.pdf" ></a>
-                            <strong>Descargar CV</strong>
-                            <img src="medios/descargaCV.svg" alt="Descargar"> 
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </button>
-                    </div> -->
-                    <div class="container-fluid botonSobremi">
-                        <a href="medios/CV.pdf" class="botonSobremi1" target="_blank">
-                            <ul>
-                                <li class="libtn">&#68;escargar</li>
-                                <li class="libtn">&#68;escargando</li>
-                                <li class="libtn">Abrir archivo</li>
-                            </ul>
-                            <div>
-                                <svg viewBox="0 0 24 24"></svg>
-                            </div>
+                        <a href="#trabajos" class="btn btn-outline">
+                            Ver mi trabajo ↗
                         </a>
+
+
                     </div>
-                </div>   
-                <button id="scrollButton3" class="scroll-button3">
-                    <a href="#perfilProfesional">
-                        <img class="img-fluid" src="medios/flechaabajo.svg" alt="flecha">
-                    </a>
-                </button>
-            </div>             
 
+                    <div class="hero-social">
 
-        </section>
+                        <a href="https://www.linkedin.com/in/michael-estiven-camacho-castillo-79ab86289" target="_blank"
+                            rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
 
+                        <a href="mailto:michaelestivenc@gmail.com">
+                            Correo electrónico ↗
+                        </a>
 
-                                                    <!-- PERFIL PROFESIONAL -->
+                    </div>
 
-        <section id="perfilProfesional" class="text-center">
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#sobreMi"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>        
-
-            <div class="container">
-                <div class="row">
-                    <h2 class="tituloPp"><img class="img-fluid" src="medios/iconPerfilProfesional.svg" alt="PP"> Perfil Profesional</h2>
-                        <div id="carouselExampleAutoplaying" class="carousel slide col-sm-12 col-md-12 col-lg-6 carrusel" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                <div class="carousel-item active">
-                                    <img class="img-fluid" src="medios/imgScrollPP1.svg" class=" perfilCarrusel" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP4.jpg" class=" perfilCarrusel" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP3.svg" class=" perfilCarrusel" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP5.jpg" class=" perfilCarrusel5" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP2.svg" class=" perfilCarrusel" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP6.jpg" class=" perfilCarrusel" alt="...">
-                                </div>
-                                <div class="carousel-item">
-                                    <img class="img-fluid" src="medios/imgScrollPP7.jpg" class=" perfilCarrusel" alt="...">
-                                </div>
-                            </div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                        <div class="col-sm-12 col-md-12 col-lg-6 " data-aos="fade-left" data-aos-duration="2500">
-                            <p class="pPerfilProfesional"> Los Tecnólogos en Análisis y Desarrollo de Software pueden desempeñar sus conocimientos en empresas y organizaciones dedicadas al desarrollo de aplicaciones informáticas, así como en empresas que requieran profesionales para el diseño y desarrollo de programas, soporte técnico, mantenimiento de sistemas, entre otros.
-                            </p>
-                        </div>
                 </div>
+
+                <div class="hero-image">
+
+                    <div class="image-wrapper">
+                        <img src="medios/Fotopersonal.jpeg" alt="Fotografía profesional de Michael Camacho"
+                            fetchpriority="high" decoding="async">
+                    </div>
+
+                </div>
+
             </div>
-            <button id="scrollButton1" class="scroll-button1">
-                <a href="#estudios"><img class="img-fluid" src="medios/flechaabajo.svg" alt="flecha"></a>
-            </button>
-            
-            
+            <!-- INDICADOR DE DESPLAZAMIENTO -->
+            <a href="#sobre-mi" class="scroll-indicator" aria-label="Desplazarse a la sección Sobre mí">
+
+                <span>DESLIZA PARA EXPLORAR</span>
+
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+                    <path d="M12 4V20M5 13L12 20L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+
+                </svg>
+
+            </a>
         </section>
 
+        <!-- SOBRE MÍ -->
+        <section id="sobre-mi" class="section">
 
-        <!-- ESTUDIOS-->
-        <section id="estudios" class="text-center">             
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#perfilProfesional"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>        
-
-                <div class="container">
-                    <div class="row">
-                        <h2 class="tituloEs"><img class="img-fluid" src="medios/iconEstudios.svg" alt="PP">Estudios</h2>
-                        <div class="text-center col-md-12 col-lg-6 tiempo">
-                            <p class="tiempoP">“Tiempo vuela sobre nosotros, pero deja atrás su sombra”. Nathaniel Hawthorne</p>
-                        </div>
-
-                        <div class="text-right col-md-12 col-lg-6  tiempo ">
-                            <div class="clock">
-                                <div class="hands">
-                                  <div class="hour"></div>
-                                  <div class="minute"></div>
-                                  <div class="second"></div>
-                                </div>
-                              </div>    
-                        </div>
-
-
-                        <div class="wrapper">
-                            <div class="card">
-                                <div class="poster"><img class="img-fluid" src="medios/colegioEstudios.svg" alt="Location Unknown"></div>
-                                <div class="details">
-                                    <h1>Bachiller Grado 11°</h1>
-                                    <h2>2007-2021</h2>
-                                    <p class="desc">
-                                        Soy estudiante desde el año 2007 en el mismo colegio durante mi primaria y bachillerato, esto lo realicé en el Colegio Colsubsidio Ciudadela, donde aprendí y me formé en un entorno educativo enriquecedor. Durante esos años, tuve la oportunidad de cultivar no solo conocimientos académicos, sino también valores y habilidades.
-                                    </p>
-                                    <div class="cast">
-                                        <button class="botondiploma1">
-                                          <a class="hrefARH" href="medios/diploma.pdf" download="diploma.pdf">
-                                            <strong>Descargar Diploma</strong>
-                                            <img class="img-fluid" src="medios/descargaCV.svg" alt="Descargar">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                          </a>
-                                        </button>
-                                      </div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="poster"><img class="img-fluid" src="medios/RecursosHumanosEstudios.svg" alt="Location Unknown"></div>
-                                <div class="details">
-                                    <h1>Curso complementario: Administración de Recursos Humanos</h1>
-                                    <h2>2022 • 40H</h2>
-                                    <p class="desc">
-                                       Este curso complementario fue realizado el 5 de marzo de 2022 de manera virtual en el SENA, el cual fue aprobado y certificado.
-                                        Me ha servido en gran manera para mi vida laboral y personal.
-                                    </p>
-                                    <div class="cast">
-                                        <button class="botonARH1">
-                                          <a class="hrefARH" href="medios/ARH.pdf" download="ARH.pdf">
-                                            <strong>Descargar Certificado</strong>
-                                            <img class="img-fluid" src="medios/descargaCV.svg" alt="Descargar">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                          </a>
-                                        </button>
-                                      </div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="poster"><img class="img-fluid" src="medios/desarrolloaplicativosEstudios.svg" alt="Location Unknown"></div>
-                                <div class="details">
-                                    <h1>Diploma: Desarrollo de Aplicativos Móviles</h1>
-                                    <h2>2023 • 115H</h2>
-                                    <p class="desc">
-                                        Logré obtener un diploma en Desarrollo de Aplicativos Móviles del SENA, un hito crucial en mi educación tecnológica. Durante el programa, me sumergí en el universo de las apps móviles, adquiriendo habilidades prácticas y conocimientos esenciales. 
-                                    </p>
-                                    <div class="cast">
-                                        <button class="botonmoviles1">
-                                            <a class="hrefbotonmoviles1" href="medios/aplicativos.pdf" download="aplicativos.pdf">
-                                              <strong>Descargar Certificado</strong>
-                                              <img class="img-fluid" src="medios/descargaCV.svg" alt="Descargar">
-                                              <span></span>
-                                              <span></span>
-                                              <span></span>
-                                              <span></span>
-                                            </a>
-                                          </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="poster"><img class="img-fluid" src="medios/software.svg" alt="Location Unknown"></div>
-                                <div class="details">
-                                    <h1>Técnologo: Análisis y Desarrollo de Software</h1>
-                                    <h2>2022 • 2024 SENA</h2>
-                                    <p class="desc">
-                                        Como estudiante de Análisis y Desarrollo de Software, estoy sumergido en un emocionante viaje hacia la comprensión y creación del mundo digital. Cada línea de código que escribo es un paso hacia la materialización de ideas y conceptos en aplicaciones tangibles. 
-                                    </p>
-                                    <div class="cast">
-                                        <button class="botonSoftware1">
-                                            <a class="botonSoftware1" href="medios/notas.pdf" download="notas.pdf">
-                                              <strong>Descargar Notas</strong>
-                                              <img class="img-fluid" src="medios/descargaCV.svg" alt="Descargar">
-                                              <span></span>
-                                              <span></span>
-                                              <span></span>
-                                              <span></span>
-                                            </a>
-                                          </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <button id="scrollButton4" class="scroll-button4">
-            <a href="#habilidades"><img class="img-fluid" src="medios/flechaabajo.svg" alt="flecha"></a>
-            </button>
-        </section>
-
-
-        <!-- HABILIDADES -->
-        <section id="habilidades" class="text-center">
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#perfilProfesional"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>
             <div class="container">
-                <div class="row ">
-                    <h2 class="tituloHabl"><img class="img-fluid" src="medios/iconHabilidades.svg" alt="Hab">Habilidades</h2>
-                    <div class="col-md-12 col-lg-4 idiomas">
-                        <h3>IDIOMAS<img class="img-fluid" src="medios/iconIdiomasHabilidades.svg" alt=""></h3>
+
+                <div class="section-heading">
+                    <span class="section-label">CONÓCEME</span>
+                    <h2>Sobre mí</h2>
+                </div>
+
+                <div class="about-content">
+
+                    <div class="about-text">
+
+                        <p>
+                            Soy tecnólogo en Análisis y Desarrollo de Software
+                            y actualmente estudiante de Ingeniería de Software.
+                        </p>
+
+                        <p>
+                            Cuento con experiencia en desarrollo, mantenimiento
+                            y optimización de aplicaciones empresariales,
+                            utilizando tecnologías como Angular, TypeScript,
+                            C#/.NET, SQL Server y Flutter.
+                        </p>
+
+                        <p>
+                            También he participado en actividades de pruebas
+                            y validación de APIs, así como en la administración
+                            de dispositivos Android utilizados en entornos operativos.
+                        </p>
+
+                        <p>
+                            Me interesa construir soluciones eficientes,
+                            confiables y mantenibles, aplicando buenas prácticas
+                            de desarrollo y mejora continua.
+                        </p>
+
+                    </div>
+
+                    <div class="about-card">
+
+                        <h3>Mi enfoque profesional</h3>
+
                         <ul>
-                            <li>Español 
-                                <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                                <div class="progress-bar" style="width: 100%">100%</div>
-                              </div>
-                            </li>
-                            <li>Ingles
-                                <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar" style="width: 25%">25%</div>
-                                </div>
-                            </li>
+                            <li>Desarrollo de soluciones empresariales</li>
+                            <li>Optimización y mantenimiento de software</li>
+                            <li>Calidad y pruebas de servicios</li>
+                            <li>Desarrollo de aplicaciones móviles</li>
+                            <li>Aprendizaje y mejora continua</li>
                         </ul>
+
+                        <!-- DESCARGA ANIMADA DEL CV -->
+                        <a href="medios/CV.pdf" class="cv-download" download="CV_Michael_Camacho.pdf">
+
+                            <span class="cv-text">
+                                <span class="cv-label">Descargar CV</span>
+                                <span class="cv-status" aria-live="polite"></span>
+                            </span>
+
+                            <span class="cv-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+
+                        </a>
+
                     </div>
-                    <div class="col-md-4 imgHabilidades">
-                        <img class="img-fluid" src="medios/imgHabilidades.svg" alt="" class="w-100">
-                    </div>
-                    <div id="carouselExampleAutoplaying" class="carousel slide col-md-12 col-lg-4 carrusel2" data-bs-ride="carousel" data-aos="zoom-in-left">
-                        <div class="carousel-inner">
-                            <div class="carousel-item1 active">
-                                <img class="img-fluid" src="medios/bootstrap.svg" class=" habilidadesCarrusel" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="img-fluid" src="medios/IconHtml.svg" class=" habilidadesCarrusel" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="img-fluid" src="medios/IconCss3.svg" class=" habilidadesCarrusel" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="img-fluid" src="medios/IconJs.svg" class=" habilidadesCarrusel" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img class="img-fluid" src="medios/IconMySQL.svg" class=" habilidadesCarrusel" alt="...">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-12 col-lg-4 carta1">
-                        <div class="card1">
-                            <img class="img-fluid" src="medios/carta1.svg" alt="">
-                            <p class="pCarta">Soy un joven adaptable, trabajador en equipo y con habilidades sólidas para resolver problemas. Siempre dispuesto a aprender y mantenerme actualizado en un campo en constante evolución. Mi enfoque analítico y pasión por el desarrollo de software me permite entregar productos de alta calidad y superar desafíos.  </p>
-                        </div>
-                    </div>
-                    <div class="col-md-12 col-lg-4 carta2" >      
-                        <div class="card2">
-                            <img class="img-fluid" src="medios/carta2.svg" alt="">
-                            <p class="pCarta1">Como desarrollador de software, cuento con una amplia gama de habilidades técnicas y conocimientos que me permiten crear soluciones innovadoras. Poseo experiencia en diversos tecnologías web, como HTML, CSS y JavaScript. Además, tengo habilidades en el diseño de bases de datos, consultas SQL, herramientas de Control de Versiones: Git y en el Diseño de Arquitectura de Software.</p>
-                        </div>
-                    </div>               
-                            
-                    <div class="col-md-12 col-lg-4 " data-aos="flip-right" data-aos-easing="ease-out-cubic"
-                    data-aos-duration="2000">
-                        <div class="row a">
-                            <div class="col-md-4 "><img class="img-fluid" src="medios/IconCreatividad.svg" alt="">Creatividad</div>
-                            <div class="col-md-4"><img class="img-fluid" src="medios/IconPensamientoCritico.svg" alt="">Pensamiento Crítico</div>
-                            <div class="col-md-4"><img class="img-fluid" src="medios/IconPositividad.svg" alt="">Positividad</div>
-                        </div>
-                                
-                        <div class="row a">
-                            <div class="col-md-4"><img src="medios/IconManejoTiempo.svg" alt="">Manejo del tiempo</div>
-                            <div class="col-md-4"><img src="medios/IconIntelEmocional.svg" alt="">Inteligencia Emocional</div>
-                            <div class="col-md-4"><img src="medios/IconAmabilidad.svg" alt="">Amabilidad</div>
-                        </div>
-            
-                            
-                        <div class="row a">
-                            <div class="col-md-4"><img class="img-fluid" src="medios/IconColaboracion.svg" alt="">Colaboración</div>
-                            <div class="col-md-4"><img class="img-fluid" src="medios/IconAdaptabilidad.svg" alt="">Adaptabilidad</div>
-                            <div class="col-md-4"><img class="img-fluid" src="medios/IconRespeto.svg" alt="">Respeto</div>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
-            <button id="scrollButton4" class="scroll-button4">
-                <a href="#proyectos"><img class="img-fluid" src="medios/flechaabajo.svg" alt="flecha"></a>
-            </button>       
+
         </section>
 
+        <!-- EXPERIENCIA -->
+        <section id="experiencia" class="section section-alt">
 
-        <!-- PROYECTOS -->
-        <section id="proyectos" class="text-center">
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#habilidades"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>
             <div class="container">
-                <div class="row " data-aos="fade-up-right">
-                    <h2 class="tituloProy"><img class="img-fluid" src="medios/ajustesIconProyectos.svg" alt="Hab">Proyectos</h2>
-                    <p class="subpProyectos" >Un número selecto de proyectos</p>
 
-
-                    <div class="scroll-container">
-                        <div class="scroll-item">
-                            <img class="img-fluid" src="medios/imgSalarioProyectos.svg" alt="Imagen 1">
-                            <p class="subpProyectos1">¿Quieres calcular tu salario mensual?</p>
-                            <a href="https://8-salario-mensual.michael-estive1.repl.co/"> <strong>Ver más</strong></a>
-                        </div>
-                        <div class="scroll-item">
-                            <p class="subpProyectos1">Un ejercicio de una calculadora hecho con HTML, CSS y JavaScript...</p>
-                            <img class="img-fluid" src="medios/imgCalculadoraProyectos.svg" alt="Imagen 2">
-                            <a href="https://calculadora.michael-estive1.repl.co/"><strong>Ver más</strong></a>
-                        </div>
-                        <div class="scroll-item">
-                            <img class="img-fluid" src="medios/imgAjedrezProyectos.svg" alt="Imagen 3">
-                            <p class="subpProyectos1">Así se ve un tablero de ajedrez hecho en HTML y CSS</p>
-                            <a href="https://codepen.io/1234mike/full/zYBLByG"><strong>Ver más</strong></a>
-                        </div>
-                        <div class="scroll-item">
-                            <p class="subpProyectos1">Esta página web fue realizada con HTML, CSS y JS</p>
-                            <img class="img-fluid" src="medios/webTrilogy.svg" alt="Imagen 4">
-                            <a href="https://mf83ys-5000.csb.app/trabajo/HTML/inicio"><strong>Ver más</strong></a>
-                        </div>
-                    </div>
+                <div class="section-heading">
+                    <span class="section-label">QUÉ HAGO</span>
+                    <h2>Áreas de experiencia</h2>
+                    <p>
+                        Experiencia técnica en desarrollo de software,
+                        calidad de servicios y tecnología móvil.
+                    </p>
                 </div>
+
+                <div class="experience-grid">
+
+                    <article class="experience-card">
+
+                        <span class="card-number">01</span>
+
+                        <h3>Desarrollo Full Stack</h3>
+
+                        <p>
+                            Desarrollo y mantenimiento de aplicaciones web
+                            empresariales, integración de servicios REST,
+                            implementación de funcionalidades y optimización
+                            de consultas y procesos.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Angular</span>
+                            <span>TypeScript</span>
+                            <span>.NET</span>
+                            <span>SQL Server</span>
+                        </div>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <span class="card-number">02</span>
+
+                        <h3>Desarrollo móvil</h3>
+
+                        <p>
+                            Desarrollo y mantenimiento de aplicaciones móviles
+                            mediante Flutter y Dart, incluyendo integración
+                            con servicios backend y funcionalidades operativas.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                            <span>REST APIs</span>
+                        </div>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <span class="card-number">03</span>
+
+                        <h3>QA de APIs</h3>
+
+                        <p>
+                            Pruebas funcionales de servicios, validación
+                            de endpoints, revisión de respuestas HTTP,
+                            verificación de datos e identificación
+                            de incidencias.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>API Testing</span>
+                            <span>HTTP</span>
+                            <span>JSON</span>
+                        </div>
+
+                    </article>
+
+                    <article class="experience-card">
+
+                        <span class="card-number">04</span>
+
+                        <h3>Administración Android</h3>
+
+                        <p>
+                            Actividades de gestión y administración de
+                            dispositivos Android utilizados en entornos
+                            operativos, contribuyendo al funcionamiento
+                            de las herramientas tecnológicas.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Android</span>
+                            <span>Gestión de dispositivos</span>
+                        </div>
+
+                    </article>
+                    <!-- GESTIÓN WEB INSTITUCIONAL -->
+                    <article class="experience-card">
+
+                        <span class="card-number">05</span>
+
+                        <h3>Gestión Web Institucional</h3>
+
+                        <p>
+                            Administración y actualización de contenidos del portal
+                            web institucional, incluyendo publicación de documentos,
+                            banners e información pública, así como la gestión
+                            de solicitudes y verificación de contenidos conforme
+                            a los procedimientos establecidos.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Webmaster</span>
+                            <span>Gestión de contenidos</span>
+                            <span>Publicación web</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
             </div>
-            <button id="scrollButton4" class="scroll-button4">
-                <a href="#contactame"><img src="medios/flechaabajo.svg" alt="flecha"></a>
-            </button> 
+
         </section>
 
+        <!-- TECNOLOGÍAS -->
+        <section id="tecnologias" class="section">
 
-        <!-- SECCIÓN CONTACTAME -->
-        <section id="contactame" class="text-center">
-            <button id="scroll-button2" class="scroll-button2">
-                <a href="#proyectos"><img class="img-fluid" src="medios/flechaarriba.svg" alt="flecha"></a>
-            </button>
             <div class="container">
-                <div class="row " data-aos="fade-up-right">
-                    <h2 class="tituloCont"><img class="img-fluid" src="medios/IconContactame.svg" alt="Hab">Contáctame</h2>
-                    <div class="col-md-6 imgCont"  data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="3000">
-                        <img class="img-fluid" src="medios/imgContactame.svg" alt="">
-                    </div>
-                    <div class="col-md-6 form"  data-aos="fade-up" data-aos-anchor-placement="top-center">
-                        <form action="https://formsubmit.co/mecamacho587@misena.edu.co" method="POST" class="correo">
-                            <input type="email" id="email" name="email" required placeholder="Ingrese su dirección de correo electrónico">
-                            <textarea id="message" name="message" rows="4" required placeholder="Ingrese su mensaje"></textarea>
-                            <button type="submit" class="send-button">
-                                Enviar Mensaje
-                                <img src="medios/IconEnviarContactame.svg" alt="Enviar">
-                            </button>
-                            <input type="hidden" name="_next" value="https://michaelcamacho710.github.io/MICHAELportafolio/"> <input type="hidden" name="_captcha" value="false">
-                        </form>
-                        
-                    </div>
+
+                <div class="section-heading">
+                    <span class="section-label">STACK TECNOLÓGICO</span>
+                    <h2>Tecnologías y herramientas</h2>
                 </div>
+
+                <div class="tech-grid">
+
+                    <article class="tech-category">
+
+                        <h3>Frontend</h3>
+
+                        <div class="tech-tags">
+
+                            <span>
+                                <i class="devicon-angular-plain" aria-hidden="true"></i>
+                                Angular
+                            </span>
+
+                            <span>
+                                <i class="devicon-typescript-plain" aria-hidden="true"></i>
+                                TypeScript
+                            </span>
+
+                            <span>
+                                <i class="devicon-javascript-plain" aria-hidden="true"></i>
+                                JavaScript
+                            </span>
+
+                            <span>
+                                <i class="devicon-html5-plain" aria-hidden="true"></i>
+                                HTML5
+                            </span>
+
+                            <span>
+                                <i class="devicon-css3-plain" aria-hidden="true"></i>
+                                CSS3
+                            </span>
+
+                            <span>
+                                <i class="devicon-bootstrap-plain" aria-hidden="true"></i>
+                                Bootstrap
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <article class="tech-category">
+                        <h3>Backend</h3>
+
+                        <div class="tech-tags">
+
+                            <span>
+                                <i class="devicon-csharp-plain" aria-hidden="true"></i>
+                                C#
+                            </span>
+
+                            <span>
+                                <i class="devicon-dotnetcore-plain" aria-hidden="true"></i>
+                                ASP.NET Core
+                            </span>
+
+                            <span>
+                                <i class="devicon-dot-net-plain" aria-hidden="true"></i>
+                                Entity Framework Core
+                            </span>
+
+                            <span>
+                                <i class="devicon-json-plain" aria-hidden="true"></i>
+                                APIs REST
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <article class="tech-category">
+                        <h3>Bases de datos</h3>
+
+                        <div class="tech-tags">
+
+                            <span>
+                                <i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>
+                                SQL Server
+                            </span>
+
+                            <span>
+                                <i class="devicon-azuresqldatabase-plain" aria-hidden="true"></i>
+                                SQL
+                            </span>
+
+                            <span>
+                                <i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>
+                                Optimización de consultas
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <article class="tech-category">
+                        <h3>Desarrollo móvil</h3>
+
+                        <div class="tech-tags">
+
+                            <span>
+                                <i class="devicon-flutter-plain" aria-hidden="true"></i>
+                                Flutter
+                            </span>
+
+                            <span>
+                                <i class="devicon-dart-plain" aria-hidden="true"></i>
+                                Dart
+                            </span>
+
+                            <span>
+                                <i class="devicon-android-plain" aria-hidden="true"></i>
+                                Android
+                            </span>
+
+                        </div>
+                    </article>
+
+                    <article class="tech-category">
+                        <h3>Herramientas</h3>
+
+                        <div class="tech-tags">
+
+                            <span>
+                                <i class="devicon-git-plain" aria-hidden="true"></i>
+                                Git
+                            </span>
+
+                            <span>
+                                <i class="devicon-github-original" aria-hidden="true"></i>
+                                GitHub
+                            </span>
+
+                            <span>
+                                <i class="devicon-azuredevops-plain" aria-hidden="true"></i>
+                                Azure DevOps
+                            </span>
+
+                            <span>
+                                <i class="devicon-visualstudio-plain" aria-hidden="true"></i>
+                                Visual Studio
+                            </span>
+
+                            <span>
+                                <i class="devicon-vscode-plain" aria-hidden="true"></i>
+                                VS Code
+                            </span>
+
+                        </div>
+                    </article>
+
+
+                </div>
+
             </div>
+
         </section>
+
+        <!-- FORMACIÓN -->
+        <section id="formacion" class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">APRENDIZAJE CONTINUO</span>
+                    <h2>Formación académica</h2>
+                </div>
+
+                <!-- FRASE Y RELOJ -->
+                <div class="time-section">
+
+                    <div class="time-quote">
+
+                        <blockquote>
+                            “El tiempo vuela sobre nosotros,
+                            pero deja atrás su sombra”.
+                        </blockquote>
+
+                        <cite>Nathaniel Hawthorne</cite>
+
+                    </div>
+
+                    <div class="clock-container">
+
+                        <div class="clock" role="img" aria-label="Reloj analógico que muestra la hora actual">
+
+                            <div class="clock-center"></div>
+                            <div class="hour"></div>
+                            <div class="minute"></div>
+                            <div class="second"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TRAYECTORIA ACADÉMICA -->
+
+                <div class="education-timeline">
+
+                    <!-- INGENIERÍA DE SOFTWARE -->
+                    <article class="timeline-item">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <div class="timeline-header">
+
+                                <span class="education-type">
+                                    Formación universitaria
+                                </span>
+
+                                <span class="education-status">
+                                    En curso
+                                </span>
+
+                            </div>
+
+                            <h3>Ingeniería de Software</h3>
+
+                            <p class="timeline-institution">
+                                Corporación Universitaria Iberoamericana
+                            </p>
+
+                            <p class="timeline-description">
+                                Formación académica orientada al diseño,
+                                desarrollo, arquitectura, mantenimiento
+                                y calidad de soluciones de software.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Ingeniería de Software</span>
+                                <span>Arquitectura</span>
+                                <span>Calidad</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TECNÓLOGO SENA -->
+                    <article class="timeline-item">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-content">
+
+                            <div class="timeline-header">
+
+                                <span class="education-type">
+                                    Formación tecnológica
+                                </span>
+
+                                <span class="education-status completed">
+                                    Finalizado · 2024
+                                </span>
+
+                            </div>
+
+                            <h3>
+                                Tecnólogo en Análisis y Desarrollo de Software
+                            </h3>
+
+                            <p class="timeline-institution">
+                                Servicio Nacional de Aprendizaje - SENA
+                            </p>
+
+                            <p class="timeline-description">
+                                Formación tecnológica enfocada en el análisis
+                                de requerimientos, diseño, desarrollo,
+                                implementación y mantenimiento de aplicaciones.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Análisis de software</span>
+                                <span>Desarrollo</span>
+                                <span>Bases de datos</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- CERTIFICACIONES -->
+                <div class="certifications">
+
+                    <h3>Certificaciones y cursos complementarios</h3>
+
+                    <div class="certification-grid">
+
+                        <article class="certification-card">
+                            <span class="certification-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M4 3h16v13H4z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h5" />
+                                    <path d="M9 16v5l3-2 3 2v-5" />
+
+                                </svg>
+                            </span>
+                            <h4>Desarrollo de Aplicativos Móviles</h4>
+                            <p>Fundación Carlos Slim · 2023</p>
+                        </article>
+
+                        <article class="certification-card">
+                            <span class="certification-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M4 3h16v13H4z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h5" />
+                                    <path d="M9 16v5l3-2 3 2v-5" />
+
+                                </svg>
+                            </span>
+                            <h4>Variables y Estructuras de Control en Python</h4>
+                            <p>SENA · 2023 · 48 horas</p>
+                        </article>
+                        <article class="certification-card">
+                            <span class="certification-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M4 3h16v13H4z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h5" />
+                                    <path d="M9 16v5l3-2 3 2v-5" />
+
+                                </svg>
+                            </span>
+                            <h4>Analítica de Datos</h4>
+                            <p>MinTIC y Universidad Distrital Francisco José de Caldas · 2024 </p>
+                        </article>
+
+                        <article class="certification-card">
+                            <span class="certification-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M4 3h16v13H4z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h5" />
+                                    <path d="M9 16v5l3-2 3 2v-5" />
+
+                                </svg>
+                            </span>
+                            <h4>Publicación y Accesibilidad de Páginas</h4>
+                            <p>Min TIC · 2026 </p>
+                        </article>
+
+                        <article class="certification-card">
+                            <span class="certification-icon" aria-hidden="true">
+                                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M4 3h16v13H4z" />
+                                    <path d="M8 7h8" />
+                                    <path d="M8 11h5" />
+                                    <path d="M9 16v5l3-2 3 2v-5" />
+
+                                </svg>
+                            </span>
+                            <h4>Gobernanza de Datos</h4>
+                            <p>AcademiaBID (BID) · 2026 </p>
+                        </article>
+                    </div>
+
+                    <div class="more-certifications">
+
+                        <button id="toggle-certifications" class="btn btn-outline" type="button" aria-expanded="false"
+                            aria-controls="extra-certifications">
+
+                            Ver más formación
+
+                        </button>
+
+                        <div id="extra-certifications" hidden>
+
+                            <ul class="extra-certification-list">
+                                <li>Gobernanza de infraestructura de datos</li>
+                                <li>Administración de Recursos Humanos</li>
+                                <li>Integridad, Transparencia y Lucha contra la Corrupción</li>
+                                <li>Modelo Integrado de Planeación y Gestión</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCIA DESTACADA -->
+        <section id="trabajos" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">TRABAJO TÉCNICO</span>
+                    <h2>Experiencia destacada</h2>
+
+                    <p>
+                        Algunas de las actividades y soluciones tecnológicas
+                        en las que he participado.
+                    </p>
+                </div>
+
+                <div class="work-grid">
+
+                    <article class="work-card">
+
+                        <span>01 / Aplicaciones empresariales</span>
+
+                        <h3>Optimización de sistemas web</h3>
+
+                        <p>
+                            Implementación de mejoras de rendimiento,
+                            consultas paginadas, procesamiento de información
+                            y mantenimiento de funcionalidades existentes.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Angular</span>
+                            <span>.NET</span>
+                            <span>SQL Server</span>
+                        </div>
+
+                    </article>
+
+                    <article class="work-card">
+
+                        <span>02 / Aplicaciones móviles</span>
+
+                        <h3>Soluciones móviles operativas</h3>
+
+                        <p>
+                            Desarrollo y mantenimiento de funcionalidades
+                            para aplicaciones móviles, incluyendo integración
+                            con servicios y procesos operativos.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                        </div>
+
+                    </article>
+
+                    <article class="work-card">
+
+                        <span>03 / Calidad de software</span>
+
+                        <h3>Pruebas y validación de APIs</h3>
+
+                        <p>
+                            Verificación funcional de servicios,
+                            revisión de respuestas y validación
+                            del comportamiento de endpoints.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>REST</span>
+                            <span>JSON</span>
+                            <span>QA</span>
+                        </div>
+
+                    </article>
+
+                    <article class="work-card">
+
+                        <span>04 / Tecnología móvil</span>
+
+                        <h3>Administración de dispositivos Android</h3>
+
+                        <p>
+                            Participación en actividades de administración,
+                            gestión y soporte de dispositivos Android
+                            utilizados en entornos operativos, contribuyendo
+                            a la continuidad de las herramientas tecnológicas.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Android</span>
+                            <span>Gestión de dispositivos</span>
+                            <span>Soporte tecnológico</span>
+                        </div>
+
+                    </article>
+                    <!-- GESTIÓN WEB INSTITUCIONAL -->
+                    <article class="work-card">
+
+                        <span>05 / Gestión web institucional</span>
+
+                        <h3>Administración de contenidos web (Webmaster)</h3>
+
+                        <p>
+                            Gestión y actualización de contenidos del portal web
+                            institucional de Servicios Postales Nacionales 4-72,
+                            incluyendo publicación de documentos, banners e
+                            información pública, seguimiento de solicitudes
+                            y verificación de contenidos conforme a los
+                            procedimientos y aprobaciones correspondientes.
+                        </p>
+
+                        <div class="card-tags">
+                            <span>Webmaster</span>
+                            <span>Gestión de contenidos</span>
+                            <span>Publicación web</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="work-note">
+                    Las experiencias se presentan de manera general,
+                    respetando la confidencialidad de los sistemas
+                    y la información empresarial.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="section section-alt">
+
+            <div class="container contact-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">HABLEMOS</span>
+
+                    <h2>¿Tienes una idea o proyecto?</h2>
+
+                    <p>
+                        Estoy abierto a conectar, compartir conocimientos
+                        y explorar oportunidades relacionadas
+                        con el desarrollo de software.
+                    </p>
+
+                </div>
+
+                <div class="contact-buttons">
+
+                    <a href="mailto:michaelestivenc@gmail.com" class="btn btn-primary">
+                        Enviar correo
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/michael-estiven-camacho-castillo-79ab86289" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-outline">
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/MichaelCamacho710" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
+    <!-- FOOTER -->
+    <footer class="footer">
 
+        <div class="container footer-content">
 
+            <div class="footer-brand">
 
-                                            <!-- FOOTER -->
-    <footer>
-        <div class="footer">
-            <svg xmlns="http://www.w3.org/2000/svg" width="1728" height="474" viewBox="0 0 1728 474" fill="none">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M-788 124.066L-682.083 98.5738C-576.167 73.0819 -364.333 23.2568 -152.5 7.03468C59.3333 -10.3462 271.167 7.03468 483 31.3679C694.833 56.8598 906.667 90.4627 1118.5 98.5738C1330.33 106.685 1542.17 90.4627 1648.08 82.3517L1754 73.0819V474H1648.08C1542.17 474 1330.33 474 1118.5 474C906.667 474 694.833 474 483 474C271.167 474 59.3333 474 -152.5 474C-364.333 474 -576.167 474 -682.083 474H-788V124.066Z" fill="url(#paint0_linear_7_192)" fill-opacity="0.38"/>
-                <defs>
-                <linearGradient id="paint0_linear_7_192" x1="483" y1="0" x2="483" y2="474" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#BEB8E7"/>
-                <stop offset="1" stop-color="#BEB8E7" stop-opacity="0"/>
-                </linearGradient>
-                </defs>
+                <img src="medios/logoMC.svg" alt="Logo MC">
 
-            <div class="row diseñoFooter">
-                <div class="col-md-7 col-sm-12 col-md-12 col-lg-7 footer-content-left">
-                    <p class="pGit">Mis redes sociales:</p>
-                    <div class="social-icons">
-                        <div class="social-icon">
-                            <a href="mailto:michaelestivenc@gmail.com">
-                                <img class="img-fluid" src="medios/IconGmail.svg" alt="Gmail">
-                            </a>
-                        </div>
-                        <div class="social-icon">
-                            <a href="https://instagram.com/michaelcamacho_710?igshid=OGQ5ZDc2ODk2ZA==">
-                                <img class="img-fluid" src="medios/IconInstagram.svg" alt="Instagram">
-                            </a>
-                        </div>
-                        <div class="social-icon">
-                            <a href="https://www.linkedin.com/in/michael-estiven-camacho-castillo-79ab86289
-                            ">
-                                <img class="img-fluid" src="medios/IconLinkedin.svg" alt="LinkedIn">
-                            </a>
-                        </div>
-                        <div class="social-icon">
-                            <a href="https://wa.link/fptawt">
-                                <img class="img-fluid" src="medios/IconWhatsapp.svg" alt="WhatsApp">
-                            </a>
-                        </div>
-                    </div>
+                <div>
+                    <strong>Michael Camacho</strong>
+                    <p>Desarrollador de Software | Full Stack</p>
                 </div>
-                <div class="col-sm-12 col-md-12 col-lg-5 footer-content-right">
-                    <p class="mas">Más proyectos realizados en:</p>
-                    <a href="https://github.com/MichaelCamacho710" class="git">
-                        <img class="img-fluid" src="medios/IconGit.svg" alt="">@MichaelCamacho710 en GitHub</a>
-                </div>
-                <div class="col-sm-12 col-md-12 col-lg-12 footer-content-bottom">
-                    <p class="copy"><img src="medios/IconCopyRight.svg" alt="" >2023 - Todos los derechos reservados</p>
-                </div>
+
             </div>
+
+            <p>
+                © <span id="current-year"></span>
+                Michael Estiven Camacho Castillo.
+                Todos los derechos reservados.
+            </p>
+
+            <a href="#inicio" class="back-to-top">
+                Volver arriba ↑
+            </a>
+
         </div>
-            </svg>
+
     </footer>
+    <!-- BOTÓN FLOTANTE PARA VOLVER ARRIBA -->
+    <a href="#inicio" id="back-to-top-floating" class="back-to-top-floating" aria-label="Volver al inicio de la página"
+        title="Volver arriba">
 
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 
+            <path d="M12 20V4M5 11L12 4L19 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
 
+        </svg>
 
+    </a>
 
+    <script src="js/main.js" defer></script>
 
-
-
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="js/main.js"></script>
-      
 </body>
+
 </html>
